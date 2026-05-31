@@ -24,3 +24,10 @@ def test_kelvin_to_celsius():
 def test_unknown_unit_raises():
     with pytest.raises(ValueError):
         to_celsius(100, "rankine")
+
+
+def test_ndigits_rounding():
+    # Body temperature: 98.6 F -> 37.0 C (not 36.99999999...)
+    assert to_celsius(98.6, "fahrenheit", ndigits=2) == 37.0
+    assert to_fahrenheit(37, "celsius", ndigits=1) == 98.6
+    assert to_kelvin(0, "celsius", ndigits=1) == 273.2
